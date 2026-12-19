@@ -25,7 +25,7 @@
 
 ## Demo
 
-▶️ [Guarda il video dimostrativo](https://youtu.be/m9j-9z2f_0U))
+▶️ [Guarda il video dimostrativo](https://youtu.be/m9j-9z2f_0U)
 
 
 ## Come funziona
