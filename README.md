@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/TMDB-01B4E4?logo=themoviedatabase&logoColor=white" alt="TMDB">
 </p>
 
-**Trivia game quotidiano per Android sui film**, progettato e sviluppato in autonomia da Pietro Dondi per il corso di Programmazione di Sistemi Mobili (Laurea Triennale in Informatica, Università di Parma, A.A. 2025/26).
+**Trivia game quotidiano per Android sui film**, progettato e sviluppato per il corso di Programmazione di Sistemi Mobili (Laurea Triennale in Informatica, Università di Parma, A.A. 2025/26).
 
 > Questo repository è una vetrina del progetto: descrive funzionalità e architettura.
 > Il codice sorgente è privato ed è disponibile su richiesta: pdondi42@gmail.com
@@ -22,11 +22,11 @@
   <img src="docs/screenshot-4.png" width="200" alt="Fine partita">
 </p>
 
-<!-- DEMO: quando il video è pronto, togli questo commento e inserisci il link.
+
 ## Demo
 
-▶️ [Guarda il video dimostrativo](LINK-AL-VIDEO) (1-2 minuti)
--->
+▶️ [Guarda il video dimostrativo](https://youtu.be/m9j-9z2f_0U))
+
 
 ## Come funziona
 
@@ -66,7 +66,7 @@ A ogni tentativo l'app confronta il film scelto con quello segreto, attributo pe
 
 ## Design
 
-Ho curato in prima persona la UI/UX di Ciak!, con un'estetica retrò da sala cinematografica: biglietti "ADMIT ONE", pellicole e caratteri d'epoca (Limelight, Oswald, Special Elite, Yellowtail).
+Ho curato in prima persona la UI/UX di Ciak!, con un'estetica retrò da sala cinematografica anni 80.
 
 - **Dal prototipo al codice.** Ho esplorato l'interfaccia con Figma Make e Claude Design, poi l'ho implementata in Jetpack Compose con un tema retrò personalizzato.
 - **Tutorial integrato.** La schermata "How to play" spiega le regole con esempi reali di schede.
@@ -83,20 +83,20 @@ Ho curato in prima persona la UI/UX di Ciak!, con un'estetica retrò da sala cin
 
 <p align="center"><img src="docs/architettura.png" width="700" alt="Architettura MVVM di Ciak!"></p>
 
-### Sicurezza: il client non decide mai l'esito di una partita
+### Sicurezza
 
-- **Logica di gioco lato server.** È il server a confrontare ogni tentativo con il film segreto, a contare i tentativi e a chiudere la partita.
-- **Row Level Security su tutte le tabelle.** Il client legge solo i propri dati e scrive solo tramite funzioni RPC *security definer*.
-- **Niente spoiler.** Il film segreto non è leggibile direttamente e le date future sono negate; partite, tentativi e indizi sono accettati solo per la partita di oggi.
-- **Segreti fuori dall'app.** Il token di TMDB vive solo come secret della Edge Function `tmdb-proxy`; i segreti del job pianificato sono in Supabase Vault.
-- **Statistiche solo aggregate.** I dati della community restituiscono numeri aggregati, mai dati dei singoli giocatori.
-- **Film del giorno automatico.** Un job pg_cron richiama la Edge Function `pick-daily-movie`, che sceglie il film del giorno da TMDB.
-- **Sessione.** Autenticazione PKCE con Supabase Auth e rinnovo automatico della sessione quando il server risponde 401.
+- **Logica di gioco lato server** - È il server a confrontare ogni tentativo con il film segreto, a contare i tentativi e a chiudere la partita.
+- **Row Level Security su tutte le tabelle** - Il client legge solo i propri dati e scrive solo tramite funzioni RPC *security definer*.
+- **Niente spoiler** - Il film segreto non è leggibile direttamente e le date future sono negate; partite, tentativi e indizi sono accettati solo per la partita di oggi.
+- **Segreti fuori dall'app** - Il token di TMDB vive solo come secret della Edge Function `tmdb-proxy`; i segreti del job pianificato sono in Supabase Vault.
+- **Statistiche solo aggregate** - I dati della community restituiscono numeri aggregati, mai dati dei singoli giocatori.
+- **Film del giorno automatico** - Un job pg_cron richiama la Edge Function `pick-daily-movie`, che sceglie il film del giorno da TMDB.
+- **Sessione** - Autenticazione PKCE con Supabase Auth e rinnovo automatico della sessione quando il server risponde 401.
 
 ## Cosa ho imparato
 
 - **Lavorare con strumenti di IA lungo tutto il progetto:** Figma Make e Claude Design per prototipare l'interfaccia, Claude Code come assistente durante lo sviluppo.
-- **Integrare un'API REST tramite un proxy server-side:** l'app chiama la Edge Function `tmdb-proxy`, che aggiunge il token e inoltra la richiesta a TMDB, così nessuna chiave resta nel client.
+- **Integrare un'API REST tramite un proxy server-side:** l'app chiama la Edge Function `tmdb-proxy`, che aggiunge il token e inoltra la richiesta a TMDB; nessuna chiave resta nel client.
 
 ## Crediti
 
