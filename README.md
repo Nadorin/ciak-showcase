@@ -68,10 +68,10 @@ A ogni tentativo l'app confronta il film scelto con quello segreto, attributo pe
 
 Ho curato in prima persona la UI/UX di Ciak!, con un'estetica retrò da sala cinematografica anni 80.
 
-- **Dal prototipo al codice.** Ho esplorato l'interfaccia con Figma Make e Claude Design, poi l'ho implementata in Jetpack Compose con un tema retrò personalizzato.
-- **Tutorial integrato.** La schermata "How to play" spiega le regole con esempi reali di schede.
-- **Schede leggibili a colpo d'occhio.** Ogni attributo del tentativo usa una marcatura diversa (esatto, vicino, lontano, assente) e le frecce indicano la direzione sui valori numerici.
-- **Condivisione senza spoiler.** A fine partita il risultato si condivide come immagine a forma di biglietto, che mostra i tentativi ma non il film.
+- **Dal prototipo al codice** - Ho progettato l'interfaccia con Figma Design e Claude Design, poi l'ho implementata in Jetpack Compose con un tema retrò personalizzato.
+- **Tutorial integrato** - La schermata "How to play" spiega le regole con esempi reali di schede.
+- **Schede leggibili a colpo d'occhio** - Ogni attributo del tentativo usa una marcatura diversa (esatto, vicino, lontano, assente) e le frecce indicano la direzione sui valori numerici.
+- **Condivisione senza spoiler** - A fine partita il risultato si condivide come immagine a forma di biglietto, che mostra i tentativi ma non il film.
 
 <p align="center">
   <img src="docs/come-si-gioca.png" width="230" alt="Tutorial How to play">
