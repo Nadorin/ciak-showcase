@@ -72,14 +72,14 @@ I designed Ciak!'s UI/UX myself, with a retro movie-theater look: "ADMIT ONE" ti
 - **Spoiler-free sharing.** At the end of a game, the result is shared as a ticket-shaped image that shows your tries but not the film.
 
 <p align="center">
-  <img src="docs/come-si-gioca.png" width="230" alt="How to play tutorial">
+  <img src="docs/how-to-play.png" width="230" alt="How to play tutorial">
   &nbsp;&nbsp;
-  <img src="docs/condivisione.jpg" width="300" alt="Ticket-shaped share image">
+  <img src="docs/share.jpg" width="300" alt="Ticket-shaped share image">
 </p>
 
 ## Architecture
 
-<p align="center"><img src="docs/architettura.png" width="700" alt="Ciak! MVVM architecture"></p>
+<p align="center"><img src="docs/architecture.png" width="700" alt="Ciak! MVVM architecture"></p>
 
 ### Security: the client never decides the outcome of a game
 
@@ -103,4 +103,4 @@ Movie data and images provided by [TMDB](https://www.themoviedb.org/). This prod
 
 ## Contact
 
-Pietro Dondi · pdondi42@gmail.com
+Pietro Dondi - pdondi42@gmail.com
