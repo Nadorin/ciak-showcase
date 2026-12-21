@@ -13,7 +13,7 @@
 **A daily movie-guessing game for Android**, designed and built solo by Pietro Dondi for the Mobile Systems Programming course (B.Sc. in Computer Science, University of Parma, 2026/27).
 
 > This repository is a showcase of the project: it describes its features and architecture.
-> The source code is private and available on request: pdondi42@gmail.com
+> The source code is private and available on request: pietro.dondi@proton.me
 
 <p align="center">
   <img src="docs/screenshot-1.png" width="200" alt="Home">
