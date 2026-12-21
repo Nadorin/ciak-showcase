@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/logo.png" width="140" alt="Logo di Ciak!"></p>
+<p align="center"><img src="docs/logo.png" width="140" alt="Ciak! logo"></p>
 
 # Ciak! 🎬
 
@@ -10,102 +10,97 @@
   <img src="https://img.shields.io/badge/TMDB-01B4E4?logo=themoviedatabase&logoColor=white" alt="TMDB">
 </p>
 
-**Trivia game quotidiano per Android sui film**, progettato e sviluppato per il corso di Programmazione di Sistemi Mobili (Laurea Triennale in Informatica, Università di Parma, A.A. 2025/26).
+**A daily movie-guessing game for Android**, designed and built solo by Pietro Dondi for the Mobile Systems Programming course (B.Sc. in Computer Science, University of Parma, 2026/27).
 
-> Questo repository è una vetrina del progetto: descrive funzionalità e architettura.
-> Il codice sorgente è privato ed è disponibile su richiesta: pdondi42@gmail.com
+> This repository is a showcase of the project: it describes its features and architecture.
+> The source code is private and available on request: pdondi42@gmail.com
 
 <p align="center">
   <img src="docs/screenshot-1.png" width="200" alt="Home">
-  <img src="docs/screenshot-2.png" width="200" alt="Partita in corso">
-  <img src="docs/screenshot-3.png" width="200" alt="Indizi">
-  <img src="docs/screenshot-4.png" width="200" alt="Fine partita">
+  <img src="docs/screenshot-2.png" width="200" alt="Game in progress">
+  <img src="docs/screenshot-3.png" width="200" alt="Clues">
+  <img src="docs/screenshot-4.png" width="200" alt="Game over">
 </p>
-
 
 ## Demo
 
-▶️ [Guarda il video dimostrativo](https://youtu.be/m9j-9z2f_0U)
+▶️ [Watch the demo video](YOUR-YOUTUBE-LINK)
 
+## How it works
 
-## Come funziona
+Ciak! is a daily movie trivia game: every day there is a new secret film to guess, using the hints each guess gives you about the film's attributes. You have ten tries. Good luck!
 
-Ciak! è un trivia game quotidiano sui film: ogni giorno c'è un nuovo film segreto da indovinare grazie agli indizi che ogni tentativo ti dà sugli attributi del film. Hai dieci tentativi, buona fortuna!
+Each guess is compared with the secret film attribute by attribute: director, cast, genres, year, box office, rating, age rating and country. Every attribute is marked as exact, close, far or missing, and on numeric values an arrow tells you whether to aim higher or lower. After the 3rd, 5th, 7th and 9th guess you unlock a clue of your choice.
 
-A ogni tentativo l'app confronta il film scelto con quello segreto, attributo per attributo: regista, cast, generi, anno, incassi, voto, classificazione e paese. Ogni attributo viene marcato come esatto, vicino, lontano o assente, e sui valori numerici una freccia indica se cercare più in alto o più in basso. Dopo il 3°, 5°, 7° e 9° tentativo si sblocca un indizio a scelta.
-
-| Marcatura | Significato |
+| Marking | Meaning |
 | --- | --- |
-| ⬛ Nero | corrispondenza esatta |
-| 🟧 Arancione | vicino: direzione giusta, scarto piccolo |
-| ⬜ Bordato | lontano: segui la freccia |
-| ┄ Tratteggiato | non presente nel film segreto |
+| ⬛ Black | exact match |
+| 🟧 Orange | close: right direction, small gap |
+| ⬜ Outlined | far: follow the arrow |
+| ┄ Dashed | not in the secret film |
 
-## Funzionalità
+## Features
 
-- Film del giorno uguale per tutti, scelto automaticamente dal backend ogni mezzanotte
-- Registrazione, login e recupero password tramite deep link
-- Indizi salvati sul server, con soglie di sblocco verificate lato server
-- Report di fine partita con statistiche aggregate della community
-- Storico con calendario delle partite e serie di vittorie
-- Condivisione del risultato come immagine a forma di biglietto, senza spoiler
-- Promemoria giornaliero se la partita non è ancora finita
+- The same film of the day for everyone, picked automatically by the backend; a new one every midnight (UTC)
+- Sign-up, login and password recovery via deep link
+- Clues saved on the server, with unlock thresholds checked server-side
+- End-of-game report with aggregated community stats
+- History with a calendar of past games and win streaks
+- Result sharing as a spoiler-free, ticket-shaped image
+- Daily reminder if today's game isn't finished yet
 
-## Tecnologie
+## Tech stack
 
-| Area | Tecnologie |
+| Area | Technologies |
 | --- | --- |
-| App Android | Kotlin, Jetpack Compose, Material 3, Navigation Compose |
-| Architettura | MVVM, StateFlow, coroutine |
-| Rete | Retrofit, OkHttp, kotlinx.serialization, Coil |
-| Backend | Supabase: Auth, PostgreSQL, Row Level Security, funzioni RPC, Edge Functions (Deno/TypeScript), pg_cron, pg_net, Vault |
-| Android | AlarmManager, BroadcastReceiver, FileProvider, deep link |
-| Dati esterni | API di TMDB (The Movie Database) tramite proxy server-side |
-| Strumenti | Android Studio, Gradle, Git |
-| Design e IA | Figma Make, Claude Design, Claude Code |
+| Android app | Kotlin, Jetpack Compose, Material 3, Navigation Compose |
+| Architecture | MVVM, StateFlow, coroutines |
+| Networking | Retrofit, OkHttp, kotlinx.serialization, Coil |
+| Backend | Supabase: Auth, PostgreSQL, Row Level Security, RPC functions, Edge Functions (Deno/TypeScript), pg_cron, pg_net, Vault |
+| Android components | AlarmManager, BroadcastReceiver, FileProvider, deep links |
+| External data | TMDB (The Movie Database) API through a server-side proxy |
+| Tools | Android Studio, Gradle, Git |
+| Design and AI | Figma Make, Claude Design, Claude Code |
 
 ## Design
 
-Ho curato in prima persona la UI/UX di Ciak!, con un'estetica retrò da sala cinematografica anni 80.
+I designed Ciak!'s UI/UX myself, with a retro movie-theater look: "ADMIT ONE" tickets, film strips and vintage typefaces (Limelight, Oswald, Special Elite, Yellowtail).
 
-- **Dal prototipo al codice** - Ho progettato l'interfaccia con Figma Design e Claude Design, poi l'ho implementata in Jetpack Compose con un tema retrò personalizzato.
-- **Tutorial integrato** - La schermata "How to play" spiega le regole con esempi reali di schede.
-- **Schede leggibili a colpo d'occhio** - Ogni attributo del tentativo usa una marcatura diversa (esatto, vicino, lontano, assente) e le frecce indicano la direzione sui valori numerici.
-- **Condivisione senza spoiler** - A fine partita il risultato si condivide come immagine a forma di biglietto, che mostra i tentativi ma non il film.
+- **From prototype to code.** I explored the interface with Figma Make and Claude Design, then built it in Jetpack Compose with a custom retro theme.
+- **Built-in tutorial.** The "How to play" screen explains the rules with real example cards.
+- **Cards you can read at a glance.** Each attribute of a guess has its own marking (exact, close, far, missing), and arrows show the direction on numeric values.
+- **Spoiler-free sharing.** At the end of a game, the result is shared as a ticket-shaped image that shows your tries but not the film.
 
 <p align="center">
-  <img src="docs/come-si-gioca.png" width="230" alt="Tutorial How to play">
+  <img src="docs/come-si-gioca.png" width="230" alt="How to play tutorial">
   &nbsp;&nbsp;
-  <img src="docs/condivisione.jpg" width="300" alt="Immagine di condivisione a forma di biglietto">
+  <img src="docs/condivisione.jpg" width="300" alt="Ticket-shaped share image">
 </p>
 
-## Architettura
+## Architecture
 
-<p align="center"><img src="docs/architettura.png" width="700" alt="Architettura MVVM di Ciak!"></p>
+<p align="center"><img src="docs/architettura.png" width="700" alt="Ciak! MVVM architecture"></p>
 
-### Sicurezza
+### Security: the client never decides the outcome of a game
 
-- **Logica di gioco lato server** - È il server a confrontare ogni tentativo con il film segreto, a contare i tentativi e a chiudere la partita.
-- **Row Level Security su tutte le tabelle** - Il client legge solo i propri dati e scrive solo tramite funzioni RPC *security definer*.
-- **Niente spoiler** - Il film segreto non è leggibile direttamente e le date future sono negate; partite, tentativi e indizi sono accettati solo per la partita di oggi.
-- **Segreti fuori dall'app** - Il token di TMDB vive solo come secret della Edge Function `tmdb-proxy`; i segreti del job pianificato sono in Supabase Vault.
-- **Statistiche solo aggregate** - I dati della community restituiscono numeri aggregati, mai dati dei singoli giocatori.
-- **Film del giorno automatico** - Un job pg_cron richiama la Edge Function `pick-daily-movie`, che sceglie il film del giorno da TMDB.
-- **Sessione** - Autenticazione PKCE con Supabase Auth e rinnovo automatico della sessione quando il server risponde 401.
+- **Server-side game logic.** The server compares every guess with the secret film, counts the tries and closes the game.
+- **Row Level Security on every table.** The client can only read its own data and can only write through *security definer* RPC functions.
+- **No spoilers.** The secret film can't be read directly and future dates are denied; games, guesses and clues are only accepted for today's game.
+- **A vulnerability found and fixed.** The game-creation function used to accept any date, so calling the API by hand could reveal tomorrow's film in advance. It now only accepts the current day according to the server's clock.
+- **Secrets stay out of the app.** The TMDB token only exists as a secret of the `tmdb-proxy` Edge Function; the scheduled job's secrets live in Supabase Vault.
+- **Aggregated stats only.** Community data returns aggregated numbers, never individual players' data.
+- **Automatic film of the day.** A pg_cron job calls the `pick-daily-movie` Edge Function, which picks the film of the day from TMDB.
+- **Sessions.** PKCE authentication with Supabase Auth, and automatic session refresh when the server returns 401.
 
-## Cosa ho imparato
+## What I learned
 
-- **Lavorare con strumenti di IA lungo tutto il progetto:** Figma Make e Claude Design per prototipare l'interfaccia, Claude Code come assistente durante lo sviluppo.
-- **Integrare un'API REST tramite un proxy server-side:** l'app chiama la Edge Function `tmdb-proxy`, che aggiunge il token e inoltra la richiesta a TMDB; nessuna chiave resta nel client.
+- **Working with AI tools across the whole project:** Figma Make and Claude Design to prototype the interface, Claude Code as an assistant during development.
+- **Integrating a REST API through a server-side proxy:** the app calls the `tmdb-proxy` Edge Function, which adds the token and forwards the request to TMDB, so no key ever ships in the client.
 
-## Crediti
+## Credits
 
-Dati e immagini dei film forniti da [TMDB](https://www.themoviedb.org/). Questo prodotto usa l'API di TMDB ma non è approvato né certificato da TMDB.
+Movie data and images provided by [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB.
 
-## In English
+## Contact
 
-Ciak! is a daily movie-guessing game for Android, in the spirit of Wordle: one secret film, ten tries, a new film every midnight. Each guess is compared with the secret film attribute by attribute. Built solo in Kotlin and Jetpack Compose (MVVM) with a Supabase backend, where all game logic runs server-side behind Row Level Security. I also designed the retro cinema UI. Source code is private and available on request.
-
-## Contatti
-
-Pietro Dondi - pdondi42@gmail.com
+Pietro Dondi · pdondi42@gmail.com
